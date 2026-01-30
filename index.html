@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>I Tried This For You 💖</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#ff4d6d;
+  color:white;
+  text-align:center;
+  font-size:28px;
+}
+button{
+  font-size:26px;
+  padding:14px 36px;
+  margin:10px;
+  border-radius:14px;
+  border:none;
+  cursor:pointer;
+}
+.yes{background:#00cc66;color:white;}
+.heart{
+  position:fixed;
+  font-size:22px;
+  animation:float 6s linear infinite;
+}
+@keyframes float{
+  0%{bottom:-20px;opacity:0;}
+  50%{opacity:1;}
+  100%{bottom:100%;opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="music1.mp3" loop></audio>
+<audio id="popSound" src="pop.mp3"></audio>
+
+<div id="screen"></div>
+
+<script>
+const screen = document.getElementById("screen");
+const bgMusic = document.getElementById("bgMusic");
+const popSound = document.getElementById("popSound");
+
+function pop(){
+  popSound.currentTime = 0;
+  popSound.play();
+}
+
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*100+"%";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},1200);
+
+// START SCREEN
+screen.innerHTML = `
+  <h1>Hi Bebo 💙</h1>
+  <h2>I tried this for you</h2>
+  <button class="yes" onclick="startSurprise()">START</button>
+`;
+
+function startSurprise(){
+  pop();
+  bgMusic.play();
+  screen.innerHTML = `
+    <h1>Bebo 💖</h1>
+    <h2>Do you love me?</h2>
+    <button class="yes" onclick="next()">YES</button>
+  `;
+}
+
+function next(){
+  pop();
+  screen.innerHTML = `
+    <h1>💖 Will you be my Valentine? 💖</h1>
+    <h2>I love you so much Bebo 😘</h2>
+  `;
+}
+</script>
+
+</body>
+</html>
